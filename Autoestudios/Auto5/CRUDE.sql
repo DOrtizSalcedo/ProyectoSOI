@@ -1,0 +1,11 @@
+--CRUDE--
+CREATE OR REPLACE PACKAGE PC_PMODELS AS
+    FUNCTION add(namee VARCHAR2, catalogDescription VARCHAR2) RETURN NUMBER;
+    PROCEDURE addDescription(ProductModelID NUMBER, Culture VARCHAR2, description VARCHAR2);
+    PROCEDURE delDescription(ProductModelID NUMBER, Culture VARCHAR2);
+    FUNCTION consult(ProductModelID NUMBER) RETURN SYS_REFCURSOR;
+    PROCEDURE delete(ProductModelID NUMBER);
+    FUNCTION coDescription(ProductModelID NUMBER, Culture VARCHAR2) RETURN VARCHAR2;
+    FUNCTION coPModels(Culture VARCHAR2) RETURN SYS_REFCURSOR;
+    
+END PC_PMODELS;

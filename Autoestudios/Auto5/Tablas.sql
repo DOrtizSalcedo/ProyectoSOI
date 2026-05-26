@@ -1,0 +1,39 @@
+-- Tablas --
+CREATE TABLE PRODUCTMODEL (
+    ProductModelID  NUMBER(10) NOT NULL,
+    Namee VARCHAR(10) NOT NULL,
+    CatalogDescription VARCHAR (255)
+);
+
+CREATE TABLE PRODUCTMODELPRODUCTDESCRIPTION (
+    IdProductModelProductDescription VARCHAR(20),
+    Culture VARCHAR(6),
+    ProductModelID NUMBER(10) NOT NULL,
+    ProductDescriptionID NUMBER(10) NOT NULL
+);
+
+CREATE TABLE PRODUCTDESCRIPTION (
+    ProductDescriptionID NUMBER(10) NOT NULL,
+    Descriptioon VARCHAR (555) NOT NULL
+);
+
+CREATE TABLE MASVENDIDO (
+    idMoreSold NUMBER(10) NOT NULL,
+    yearr NUMBER(1000000) NOT NULL,
+    ProductModelID NUMBER(10) NOT NULL
+);
+
+CREATE TABLE GALERIA (
+    idGalery NUMBER(10) NOT NULL,
+    ProductModelID NUMBER(10) NOT NULL,
+    namee VARCHAR(100) NOT NULL,
+    uurl_photo VARCHAR(100) NOT NULL,
+    city VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE COMENTARIO (
+    idComment NUMBER(10) NOT NULL,
+    ProductModelID NUMBER(10) NOT NULL,
+    commentt VARCHAR(255) NOT NULL,
+    negative BOOLEAN
+);

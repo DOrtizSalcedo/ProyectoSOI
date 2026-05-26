@@ -1,0 +1,301 @@
+---HOJAS DE VIDA--
+--AD
+BEGIN
+    PC_ODONTOLOGOS.AD_HOJASDEVIDA('Periodoncia avanzada', 'Especialización en Periodoncia', 'Certificación en Cirugía Mucogingival', 'Clínica Dental PerioCare', 'perfil3.jpg', 'dra.martinez@email.com',72, '8 años de experiencia', 'Especialista en enfermedades periodontales');
+END;
+--MOD
+BEGIN
+    PC_ODONTOLOGOS.MOD_HOJASDEVIDA('Cirugía maxilofacial, traumatología, Ortodoncia','Doctorado','javier.torres@example.com',7);
+END;
+
+--CO
+SELECT
+    PC_ODONTOLOGOS.CO_HOJASDEVIDA(7)
+FROM DUAL;
+--CO
+SELECT
+    PC_ODONTOLOGOS.CO_ODONTOLOGOS_DISPONIBLES('Activo')
+FROM DUAL;
+--PERSONAL--
+-- AD
+BEGIN
+    PC_ODONTOLOGOS.AD_PERSONAL('Odontología', TO_DATE('2019-03-10', 'YYYY-MM-DD'), 'Activo', 7800000, 72, 'Odontóloga Especialista',5829471638);
+END;
+--MOD
+
+BEGIN
+    PC_ODONTOLOGOS.MOD_PERSONAL('Odontología','Activo',3000000,4,1567890123);
+END;
+
+--CO
+SELECT
+    PC_ODONTOLOGOS.CO_PERSONAL(4)
+FROM DUAL;
+--CONSULTORIOS--
+--AD
+
+BEGIN
+    PC_ODONTOLOGOS.AD_CONSULTORIOS(123, 1, 'Activo');
+END;
+
+-- MOD
+BEGIN
+    PC_ODONTOLOGOS.MOD_CONSULTORIOS(102, 'Activo');
+END;
+-- CO
+SELECT
+    PC_ODONTOLOGOS.CO_CONSULTORIOS(102)
+FROM DUAL;
+--EL
+BEGIN
+    PC_ODONTOLOGOS.EL_CONSULTORIOS(106);
+END;
+--ODONTOLOGOS---------------------------------------------------------------------------------
+
+-- AD
+BEGIN
+    PC_ODONTOLOGOS.AD_ODONTOLOGOS('Ana', 'Martínez', 'Periodoncia',5829471638,7345628910, 123);
+END;
+--MOD
+
+BEGIN
+    PC_ODONTOLOGOS.MOD_CODONTOLOGOS('Ortodoncia', 1789012345);
+END;
+
+-- CO
+
+SELECT
+    PC_ODONTOLOGOS.CO_CODONTOLOGOS('Patricia', 'Gonzalez', 'Odontopediatria', 1564357242, 987654320)
+FROM DUAL;
+
+--EL
+BEGIN
+    PC_ODONTOLOGOS.EL_ODONTOLOGOS('Ortodoncia', 1642764241);
+END;
+---PACIENTES--
+--adicionar--
+BEGIN
+    PC_PACIENTES.AD_PACIENTES( 'Sofía', 'López', 3003456789, 3153456789, 'sofia.lopez@email.com','P000056',5829471638);
+END;
+
+--modificar--
+BEGIN
+    PC_PACIENTES.MOD_PACIENTES(3112345678,'nuevo.correo@example.com',123456789);
+END;
+
+--Consultar
+SELECT 
+    PC_PACIENTES.CO_PACIENTES(1234567890)
+FROM DUAL;
+
+--CALIFICACIONES--
+--ADICIONAR--
+BEGIN
+    PC_PACIENTES.AD_CALIFICACIONES( 3003456789, 21, 8, 'Buen trato pero esperé mucho',21,'Odontologo');
+END;
+
+--MODIFICAR--
+BEGIN
+    PC_PACIENTES.MOD_CALIFICACIONES('C0013', 4, 'Buen servicio, pero la espera fue larga','Odontologo');
+END;
+--CO
+SELECT
+    PC_PACIENTES.CO_CALIFICACIONES('C0013')
+FROM DUAL;
+--EL
+BEGIN
+    PC_PACIENTES.CO_CALIFICACIONES('C0015');
+END;
+--CO--
+SELECT
+    PC_PACIENTES.CO_CALIFICACIONES_PACIENTES('Odontologo')
+FROM DUAL;
+--CITAS--
+BEGIN
+    PC_CITAS.AD_CITAS(TO_DATE('2023-11-17', 'YYYY-MM-DD'), TO_TIMESTAMP('10:30:00', 'HH24:MI:SS'), 'Limpieza periodontal', 'Dra. Martínez', 'Sede sur',21,3003456789);
+END;
+
+--MODIFICAR
+
+BEGIN
+    PC_CITAS.MOD_CITAS(TO_DATE('2023-11-20', 'YYYY-MM-DD'),TO_TIMESTAMP('2023-11-20 10:00:00', 'YYYY-MM-DD HH24:MI:SS'), 15);
+END;
+
+--CONSULTAR
+
+SELECT 
+     PC_CITAS.CO_CITAS(15)
+FROM DUAL;
+
+---ELIMINAR
+BEGIN
+    PC_CITAS.EL_CITAS(11);
+END;
+--PAGOS--
+--AD--
+BEGIN
+    PC_PAGOS.AD_PAGOS(21, 3, TO_DATE('2023-11-17', 'YYYY-MM-DD'), 'sofia.lopez@email.com', 3003456789, 180000, 'Limpieza periodontal', 3456789011, 1122334455);
+END;
+
+--MOD
+
+BEGIN
+    PC_PAGOS.MOD_PAGOS(TO_DATE('2023-01-16', 'YYYY-MM-DD'),9);
+END;
+
+--CO
+SELECT
+    PC_PAGOS.CO_PAGOS(11)
+FROM DUAL;
+--SEGURO
+--AD
+BEGIN
+    PC_PAGOS.AD_SEGUROS(1003, 'Panamericana', 'Plan basico', 2034567890, 'atencion@basico.com');
+END;
+--MOD
+
+BEGIN
+    PC_PAGOS.MOD_SEGUROS(3045862179,'Plan premium',6456789012,'servicio_HDI@premium.com');
+END;
+--CO
+SELECT
+    PC_PAGOS.CO_SEGUROS(3045862179)
+FROM DUAL;
+--METODOPAGO--
+--AD
+BEGIN
+    PC_PAGOS.AD_METODOSDEPAGO('Tarjeta debito','Panamericana',21,1003,21);
+END;
+--MOD
+BEGIN
+    PC_PAGOS.MOD_METODOSDEPAGO('Tarjeta debito',011);
+END;
+
+--CO
+SELECT
+    PC_PAGOS.CO_METODOSDEPAGO(011)
+FROM DUAL;
+--DETALLES CITA--
+-- ADICIONAR--
+BEGIN
+    PC_CITAS.AD_DETALLESCITA(21, 21, 'Completada', 'Limpieza profunda y raspado radicular', 21, 3003456789);
+END;
+
+--MODIFICAR--
+BEGIN
+    PC_CITAS.MOD_DETALLESCITA(1,'Pendiente','Revisión dental, realizar detartraje');
+END;
+--CONSULTAR--
+SELECT
+    PC_CITAS.CO_DETALLESCITA(2)
+FROM DUAL;
+
+--ELIMINAR--
+BEGIN
+    PC_CITAS.EL_DETALLESCITA(9);
+END;
+--CONSULTA PACIENTE DIA--
+SELECT 
+    PC_CITAS.CO_PACIENTE_DIA(3,TO_DATE('2023-03-10', 'YYYY-MM-DD'), TO_TIMESTAMP('09:00:00', 'HH24:MI:SS'),1001200001, 'Ortodoncia, corregir mal posicion dental')
+FROM DUAL;
+--HISTORIA CLINICAS--
+
+--AD
+BEGIN
+    PC_HISTORIASCLINICAS.AD_HISTORIASCLINICAS('P000056','Tratamiento periodontal', 'periodontograma.jpg', 5829471638, TO_DATE('2023-11-17', 'YYYY-MM-DD'),21);
+END;
+--MOD
+BEGIN
+    PC_HISTORIASCLINICAS.MOD_HISTORIASCLINICAS('Limpieza','panoramica.jpg',1678901234,7);
+END;
+--CO
+SELECT
+    PC_HISTORIASCLINICAS.CO_HISTORIASCLINICAS(7)
+FROM DUAL;
+--detalle historia
+
+--AD
+BEGIN
+    PC_HISTORIASCLINICAS.AD_DETALLESHISTORIACLINICA( 21, 'Raspado y alisado radicular', 103, 'Clorhexidina', 'Enjuague 0.12% 2 veces al día', 'Bolsa periodontal de 5mm en sector anteroinferior', TO_DATE('2023-11-17', 'YYYY-MM-DD'),21,TO_DATE('2023-11-17', 'YYYY-MM-DD'), 21);
+END;
+--MOD
+
+BEGIN
+    PC_HISTORIASCLINICAS.MOD_DETALLESHISTORIACLINICA(1004,'Ketorolaco', '10mg cada 8 horas','MEJORA');
+END;
+--CO
+
+SELECT
+    PC_HISTORIASCLINICAS.CO_DETALLESHISTORIACLINICA(1005)
+FROM DUAL;
+
+--CO
+SELECT
+    PC_HISTORIASCLINICAS.CO_ACT_HISTOCLINICAS(TO_DATE('2023-10-10', 'YYYY-MM-DD'))
+FROM DUAL;
+--PROVEEDORES
+
+--AD
+BEGIN
+    PC_PROVEEDORES.AD_PROVEEDORES( TO_DATE('2023-02-20', 'YYYY-MM-DD'), 38000.00, 2, 'Clínica Dental Sonrisas', 9002, 'DentalTech', 122);
+END;
+--MOD
+
+BEGIN
+    PC_PROVEEDORES.MOD_PROVEEDORES( TO_DATE('2023-02-20', 'YYYY-MM-DD'), 38000.00, 2, 5008);
+END;
+--CO
+SELECT 
+    PC_PROVEEDORES.CO_PROVEEDORES(5008)
+FROM DUAL;
+
+--INVENTARIOS
+
+--AD
+BEGIN
+    PC_PROVEEDORES.AD_INVENTARIOS(122, TO_DATE('2023-09-20', 'YYYY-MM-DD'), 75, 'Consultorio 2', 'Activo', 9002, 2345678901);
+END;
+--MOD
+
+BEGIN
+    PC_PROVEEDORES.MOD_INVENTARIOS(5009,TO_DATE('2025-10-23', 'YYYY-MM-DD'),80,'Bodega', 'Activo',109);
+END;
+--CO
+SELECT 
+    PC_PROVEEDORES.CO_INVENTARIOS(109)
+FROM DUAL;
+--PRODUCTOS
+--AD
+BEGIN
+    PC_PROVEEDORES.AD_PRODUCTOS(20, 2003009, 'Resina flow', 38000, 'Restauración', 'Aplicar con puntas aplicadoras, fotopolimerizar 40 segundos', 'Resina Flow A2', 30, 'Disponible', 122);
+END;
+
+--MOD
+
+BEGIN
+    PC_PROVEEDORES.MOD_PRODUCTOS(3, 'Preventivo', 225000, 'Esterilizar antes de cada uso', 200, 'Disponible');
+END;
+--CO
+SELECT 
+    PC_PROVEEDORES.CO_PRODUCTOS(3)
+FROM DUAL;
+--EL
+BEGIN
+    PC_PROVEEDORES.EL_PRODUCTOS(15);
+END;
+--INSUMOS--
+
+--AD
+BEGIN
+    PC_PROVEEDORES.AD_INSUMOS(1000012303, 'Resina flow A2', '2024-06-30', 230502, 'Resina flow para restauraciones clase V', 'Consumible', 122);
+END;
+--MOD
+BEGIN
+    PC_PROVEEDORES.MOD_INSUMOS(200002000101, 'Resina compuesta para restauraciones esteticas en tono A4','Toxico');
+END;
+--CO
+SELECT 
+    PC_PROVEEDORES.CO_INSUMOS(200002000101)
+FROM DUAL;
+
+
